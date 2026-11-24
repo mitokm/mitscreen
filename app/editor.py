@@ -1274,13 +1274,22 @@ class EditorWindow(QMainWindow):
 
     def copy_to_clipboard(self) -> None:
         image = self.canvas.image()
-        QApplication.clipboard().setImage(image)
-        if self._path and self._path.is_file():
-            from PySide6.QtCore import QMimeData, QUrl
-            mime = QMimeData()
-            mime.setImageData(image)
-            mime.setUrls([QUrl.fromLocalFile(str(self._path))])
-            QApplication.clipboard().setMimeData(mime)
+        # Put explicit PNG bytes on the clipboard and nothing else. An
+        # earlier version also attached the saved file as a clipboard URL;
+        # receivers that prefer the file representation (Zalo, browsers)
+        # then produced an empty "image.png" (0 bytes) instead of pasting
+        # the picture. The saved file still lives in the library for
+        # anyone who wants to attach it manually.
+        from PySide6.QtCore import QBuffer, QIODevice, QMimeData
+
+        mime = QMimeData()
+        mime.setImageData(image)
+        buffer = QBuffer()
+        if buffer.open(QIODevice.OpenModeFlag.WriteOnly):
+            image.save(buffer, "PNG")
+            mime.setData("image/png", buffer.data())
+            buffer.close()
+        QApplication.clipboard().setMimeData(mime)
         self._copied = True
         self.statusBar().showMessage("Đã copy vào clipboard", 2500)
 

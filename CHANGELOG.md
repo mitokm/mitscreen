@@ -5,6 +5,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/), versions follow 
 
 ## [Unreleased]
 
+### Fixed
+- **Editor copy no longer breaks pasting into other apps**: the Copy action
+  used to also attach the saved file as a clipboard URL, and receivers that
+  prefer the file representation (Zalo, browsers) turned that into an empty
+  "image.png" (0 bytes). The clipboard now carries the image as explicit
+  PNG data only; the saved file remains available in the library.
+- **"Start with Windows" now works in the packaged build**: autostart
+  registration pointed at the source-tree `run.pyw` inside the PyInstaller
+  bundle, a path that does not exist on disk. A frozen build now registers
+  its own executable.
+
 ### Added
 - **Stroke styles and a chunky block arrow**: a “Kiểu nét” options combo —
   solid, dashed, dotted, dash-dot — applies to lines, arrow shafts,

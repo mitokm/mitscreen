@@ -490,6 +490,12 @@ class HotkeyManager(QAbstractNativeEventFilter):
 
 # ------------------------------------------------------------ autostart
 def autostart_command() -> str:
+    if getattr(sys, "frozen", False):
+        # Packaged build: the executable is the app — register it directly.
+        # (The source-tree path below points inside the PyInstaller bundle,
+        # which does not exist on disk, so a packaged install registered
+        # that way would never actually start with Windows.)
+        return f'"{sys.executable}"'
     script = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "run.pyw")
     pyw = sys.executable
     if pyw.lower().endswith("python.exe"):
