@@ -6,11 +6,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/), versions follow 
 ## [Unreleased]
 
 ### Fixed
-- **Editor copy no longer breaks pasting into other apps**: the Copy action
-  used to also attach the saved file as a clipboard URL, and receivers that
-  prefer the file representation (Zalo, browsers) turned that into an empty
-  "image.png" (0 bytes). The clipboard now carries the image as explicit
-  PNG data only; the saved file remains available in the library.
+- **Copy/paste into other apps no longer produces an empty "image.png"**:
+  all copy actions (quick capture copy and the editor's Copy) now place
+  eagerly rendered Win32 clipboard data (CF_DIB + a PNG block), the way
+  Snipping Tool does, instead of relying on Qt's lazily served clipboard
+  image — a paste that arrived while the app was busy (editor opening,
+  thumbnails building) could come back 0 bytes in Zalo and browsers. The
+  editor's Copy also no longer attaches the saved file as a clipboard
+  URL, which some receivers preferred over the image itself.
 - **"Start with Windows" now works in the packaged build**: autostart
   registration pointed at the source-tree `run.pyw` inside the PyInstaller
   bundle, a path that does not exist on disk. A frozen build now registers

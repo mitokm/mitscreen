@@ -7,8 +7,10 @@ from __future__ import annotations
 
 import ctypes
 import os
+import struct
 import subprocess
 import sys
+import time
 from ctypes import wintypes
 
 from PySide6.QtCore import QAbstractNativeEventFilter, QRect
@@ -486,6 +488,94 @@ class HotkeyManager(QAbstractNativeEventFilter):
         except Exception:
             pass
         return False, 0
+
+
+# ------------------------------------------------------------ clipboard
+CF_DIB = 8
+GMEM_MOVEABLE = 0x0002
+
+
+def _set_clipboard_data(fmt: int, payload: bytes) -> bool:
+    handle = kernel32.GlobalAlloc(GMEM_MOVEABLE, len(payload))
+    if not handle:
+        return False
+    ptr = kernel32.GlobalLock(handle)
+    if not ptr:
+        kernel32.GlobalFree(handle)
+        return False
+    ctypes.memmove(ptr, payload, len(payload))
+    kernel32.GlobalUnlock(handle)
+    if not user32.SetClipboardData(fmt, handle):
+        kernel32.GlobalFree(handle)
+        return False
+    return True  # Windows owns the handle from here on
+
+
+def set_clipboard_image(image) -> bool:
+    """Put an image on the clipboard as eagerly rendered Win32 data
+    (CF_DIB + a "PNG" format block), the way Snipping Tool does it.
+
+    Qt's clipboard serves image data lazily from the owning process, so a
+    paste that arrives while the app is busy (editor still opening,
+    library thumbnails building) can come back empty — receivers then
+    show a 0-byte "image.png". Eager data stays readable no matter what
+    the app is doing, and even after it exits. Returns False when the
+    Win32 path fails so callers can fall back to Qt's clipboard.
+    """
+    if image is None or image.isNull():
+        return False
+    try:
+        from PySide6.QtCore import QBuffer, QIODevice
+        from PySide6.QtGui import QImage
+
+        kernel32.GlobalAlloc.restype = ctypes.c_void_p
+        kernel32.GlobalAlloc.argtypes = [ctypes.c_uint, ctypes.c_size_t]
+        kernel32.GlobalLock.restype = ctypes.c_void_p
+        kernel32.GlobalLock.argtypes = [ctypes.c_void_p]
+        kernel32.GlobalFree.argtypes = [ctypes.c_void_p]
+        user32.OpenClipboard.argtypes = [ctypes.c_void_p]
+        user32.SetClipboardData.restype = ctypes.c_void_p
+        user32.SetClipboardData.argtypes = [ctypes.c_uint, ctypes.c_void_p]
+        user32.RegisterClipboardFormatW.restype = ctypes.c_uint
+        user32.RegisterClipboardFormatW.argtypes = [ctypes.c_wchar_p]
+
+        dib_image = image.convertToFormat(QImage.Format.Format_RGB32)
+        width, height = dib_image.width(), dib_image.height()
+        src_stride = dib_image.bytesPerLine()
+        row_size = width * 4
+        raw = bytes(dib_image.constBits())
+        payload = bytearray(struct.pack(
+            "<IiiHHIIiiII", 40, width, height, 1, 32, 0,
+            row_size * height, 2835, 2835, 0, 0))
+        for y in range(height - 1, -1, -1):  # DIB rows are bottom-up
+            start = y * src_stride
+            payload += raw[start:start + row_size]
+
+        png_bytes = b""
+        buffer = QBuffer()
+        if buffer.open(QIODevice.OpenModeFlag.WriteOnly):
+            image.save(buffer, "PNG")
+            png_bytes = bytes(buffer.data())
+            buffer.close()
+
+        for _ in range(10):
+            if user32.OpenClipboard(None):
+                break
+            time.sleep(0.05)
+        else:
+            return False
+        try:
+            user32.EmptyClipboard()
+            ok = _set_clipboard_data(CF_DIB, bytes(payload))
+            if png_bytes:
+                png_format = user32.RegisterClipboardFormatW("PNG")
+                if png_format:
+                    ok = _set_clipboard_data(png_format, png_bytes) or ok
+            return ok
+        finally:
+            user32.CloseClipboard()
+    except Exception:
+        return False
 
 
 # ------------------------------------------------------------ autostart

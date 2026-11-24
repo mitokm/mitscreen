@@ -423,7 +423,8 @@ class MitscreenApp(QObject):
         self.open_editor(decorated, origin, already_copied=already_copied, path=path)
 
     def _copy_image(self, image) -> None:
-        QApplication.clipboard().setImage(image)
+        if not win32util.set_clipboard_image(image):
+            QApplication.clipboard().setImage(image)
 
     def open_editor(self, image, origin: str = "", already_copied: bool = False,
                     path: Path | None = None) -> None:

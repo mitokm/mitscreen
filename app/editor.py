@@ -16,7 +16,7 @@ from PySide6.QtWidgets import (QApplication, QColorDialog, QComboBox, QDialog,
                                QSlider, QSpinBox, QStatusBar, QToolBar, QToolButton,
                                QWidget)
 
-from . import icons, imageutil, library
+from . import icons, imageutil, library, win32util
 from .config import Settings
 
 TOOLS: list[tuple[str, str, str]] = [
@@ -1274,22 +1274,13 @@ class EditorWindow(QMainWindow):
 
     def copy_to_clipboard(self) -> None:
         image = self.canvas.image()
-        # Put explicit PNG bytes on the clipboard and nothing else. An
-        # earlier version also attached the saved file as a clipboard URL;
-        # receivers that prefer the file representation (Zalo, browsers)
-        # then produced an empty "image.png" (0 bytes) instead of pasting
-        # the picture. The saved file still lives in the library for
-        # anyone who wants to attach it manually.
-        from PySide6.QtCore import QBuffer, QIODevice, QMimeData
-
-        mime = QMimeData()
-        mime.setImageData(image)
-        buffer = QBuffer()
-        if buffer.open(QIODevice.OpenModeFlag.WriteOnly):
-            image.save(buffer, "PNG")
-            mime.setData("image/png", buffer.data())
-            buffer.close()
-        QApplication.clipboard().setMimeData(mime)
+        # Eager Win32 clipboard data (see win32util.set_clipboard_image):
+        # Qt's lazy clipboard could hand receivers an empty "image.png"
+        # when the app was busy, and an earlier version of this method
+        # also attached the saved file as a clipboard URL, which some
+        # receivers turned into a 0-byte file instead of the picture.
+        if not win32util.set_clipboard_image(image):
+            QApplication.clipboard().setImage(image)
         self._copied = True
         self.statusBar().showMessage("Đã copy vào clipboard", 2500)
 
