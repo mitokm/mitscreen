@@ -205,6 +205,10 @@ class SettingsDialog(QDialog):
         self.show_cursor.setChecked(self.settings.show_cursor_in_recordings)
         form.addRow("", self.show_cursor)
 
+        self.system_audio = QCheckBox("Thu tiếng hệ thống (WASAPI)")
+        self.system_audio.setChecked(self.settings.record_system_audio)
+        form.addRow("", self.system_audio)
+
         bar_group = QGroupBox("Thanh truy cập nhanh")
         bar_form = QFormLayout(bar_group)
         self.show_quickbar = QCheckBox("Bật thanh truy cập nhanh (Quick Bar)")
@@ -277,6 +281,7 @@ class SettingsDialog(QDialog):
         self.fps_spin.setValue(defaults.record_fps)
         self.crf_spin.setValue(defaults.record_crf)
         self.show_cursor.setChecked(defaults.show_cursor_in_recordings)
+        self.system_audio.setChecked(defaults.record_system_audio)
         self.show_quickbar.setChecked(defaults.show_quickbar)
         self.quickbar_autohide.setChecked(defaults.quickbar_autohide)
         self.watermark_enabled.setChecked(False)
@@ -306,6 +311,7 @@ class SettingsDialog(QDialog):
         s.record_fps = self.fps_spin.value()
         s.record_crf = self.crf_spin.value()
         s.show_cursor_in_recordings = self.show_cursor.isChecked()
+        s.record_system_audio = self.system_audio.isChecked()
         s.show_quickbar = self.show_quickbar.isChecked()
         s.quickbar_autohide = self.quickbar_autohide.isChecked()
         s.autostart = self.autostart.isChecked()

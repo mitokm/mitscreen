@@ -36,6 +36,7 @@ python -m venv .venv
 ```text
 PySide6-Essentials
 Pillow
+PyAudioWPatch
 ```
 
 ### Cài offline (không có mạng)
@@ -43,7 +44,8 @@ Pillow
 Nếu đã có sẵn thư mục wheel `.wheels\` đi kèm:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install --no-index --find-links .wheels PySide6-Essentials Pillow
+.\.venv\Scripts\python.exe -m pip install --no-index --find-links .wheels -r requirements.txt
+PyAudioWPatch
 ```
 
 ## 4. Chạy

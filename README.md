@@ -110,7 +110,7 @@
 | **Smaller files** | Export DPI metadata (72 / 96 / 150 / 300), save scale (100 / 90 / 75 / 50 / 25 %), PNG compression 1–9, JPEG/WebP quality — see [Make files lighter](#make-files-lighter-dpi--scale--compression) |
 | **File naming** | Time-code patterns (`snap-%Y%m%d-%H%M%S`), live preview, optional “ask for a name on every save”, rename later with `F2` (renames the file on disk and its library sidecar) |
 | **Workspace / library** | Every capture is also kept by month in a library; the workspace panel has a sidebar, a thumbnail grid and an action bar — double-click to edit, right-click to open / copy / reveal / rename / delete |
-| **Recording** | ffmpeg `gdigrab` on the selected region → H.264 MP4, optional cursor, FPS and CRF settings, a red frame drawn **outside** the recorded pixels, floating stop bar with elapsed time |
+| **Recording** | ffmpeg `gdigrab` on the selected region → H.264 MP4, optional cursor, FPS and CRF settings, a red frame drawn **outside** the recorded pixels, floating pause/resume and stop controls with active recording time |
 | **System** | Tray icon, 6 global hotkeys, single-instance guard, start with Windows, rotating diagnostic log |
 
 ## Quick start
@@ -322,7 +322,7 @@ docs/screenshots/       the screenshots used in this README
 | `tools/*.py` | 2,666 | 26 test / utility scripts |
 
 **Total ≈ 7,400 lines of Python**, with no runtime dependencies beyond
-**PySide6 + Pillow** (plus `ffmpeg` for video).
+**PySide6 + Pillow** (plus `ffmpeg` for video and PyAudioWPatch for system audio).
 
 ## Testing
 
@@ -358,8 +358,7 @@ real hotkey → drag → copy/editor flow end to end.
 
 - No scrolling capture, webcam/microphone recording, cloud upload/sharing, OCR, or
   library tags/search yet; no multi-image PDF export.
-- Recordings are **video only (no audio)** — ffmpeg is already in place to add
-  `-f dshow` audio later.
+- System audio uses WASAPI loopback on the default playback device and is enabled by default in Settings. Install the current Python dependencies before recording.
 - The recorded region is rounded to an **even size**, as H.264 requires.
 - Annotations are baked into the image when you release the mouse — undoable, but a
   shape cannot be moved again after it has been drawn.

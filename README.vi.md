@@ -108,7 +108,7 @@
 | **Làm nhẹ ảnh** | DPI khi lưu (72 / 96 / 150 / 300), tỉ lệ lưu (100 / 90 / 75 / 50 / 25 %), nén PNG 1–9, chất lượng JPEG/WebP — xem [Làm nhẹ ảnh](#làm-nhẹ-ảnh-dpi--kích-thước--nén) |
 | **Đặt tên ảnh** | Mẫu tên bằng mã thời gian (`snap-%Y%m%d-%H%M%S`), xem trước trực tiếp, hỏi tên mỗi khi lưu, đổi tên sau bằng `F2` (đổi cả tệp trên đĩa và sidecar thư viện) |
 | **Bảng điều khiển / thư viện** | Tự lưu bản sao theo tháng; cửa sổ có sidebar + lưới thumbnail + thanh nút dưới; nháy đúp để sửa, chuột phải để mở / copy / hiện trong Explorer / đổi tên / xoá |
-| **Quay video** | ffmpeg `gdigrab` theo vùng → MP4 H.264, hiện/ẩn con trỏ, chỉnh FPS và CRF, khung đỏ nằm **ngoài** vùng ghi, thanh dừng nổi có đồng hồ thời gian |
+| **Quay video** | ffmpeg `gdigrab` theo vùng → MP4 H.264, hiện/ẩn con trỏ, chỉnh FPS và CRF, khung đỏ nằm **ngoài** vùng ghi, thanh nổi có nút tạm dừng/tiếp tục, nút dừng và đồng hồ thời gian quay |
 | **Hệ thống** | Icon khay hệ thống, 6 phím tắt toàn cục, chống mở 2 lần, khởi động cùng Windows, log chẩn đoán xoay vòng |
 
 ## Chạy nhanh
@@ -355,7 +355,7 @@ phím tắt → kéo chọn vùng → copy + mở trình sửa.
 
 - Chưa có: chụp cuộn trang (scrolling capture), quay kèm webcam/micro, upload chia sẻ
   cloud, OCR, tag/tìm kiếm trong thư viện, xuất PDF nhiều ảnh.
-- Video chỉ có hình (chưa có tiếng). ffmpeg đã sẵn sàng để thêm `-f dshow` khi cần.
+- Thu tiếng hệ thống bằng WASAPI loopback từ thiết bị phát mặc định và bật sẵn trong Cài đặt. Cập nhật các thư viện Python trước khi quay.
 - Vùng quay phải có kích thước chẵn (tự làm tròn) do yêu cầu của H.264.
 - Chú thích được “nướng” vào ảnh khi thả chuột (undo được, nhưng không di chuyển lại
   từng hình sau khi đã vẽ).

@@ -143,6 +143,7 @@ class Settings:
     show_quickbar: bool = True         # floating quick-access bar
     quickbar_autohide: bool = True     # fold into a small hanging spider when idle
     show_cursor_in_recordings: bool = True
+    record_system_audio: bool = True
     record_fps: int = 30
     record_crf: int = 23
     ui_scale: float = 1.0

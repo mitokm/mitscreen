@@ -35,6 +35,7 @@ class MitscreenApp(QObject):
         self._hotkeys = win32util.HotkeyManager(self._owner)
         self._hotkeys.install()
         self._recorder = Recorder(settings, self)
+        self._quit_after_recording = False
         self._recorder.stopped.connect(self._on_record_stopped)
         self._recorder.failure.connect(self._on_record_failed)
 
@@ -325,7 +326,7 @@ class MitscreenApp(QObject):
 
     # ------------------------------------------------------------ recording
     def toggle_recording(self) -> None:
-        if self._recorder.state() != self._recorder.ProcessState.NotRunning:
+        if self._recorder.active:
             self._recorder.stop_recording()
             return
         if not find_ffmpeg():
@@ -581,9 +582,13 @@ class MitscreenApp(QObject):
 
     # ------------------------------------------------------------------ quit
     def quit(self) -> None:
-        if self._recorder.state() != self._recorder.ProcessState.NotRunning:
+        if self._recorder.active:
+            if not self._quit_after_recording:
+                self._quit_after_recording = True
+                self._recorder.stopped.connect(self.quit)
+                self._recorder.failure.connect(self.quit)
             self._recorder.stop_recording()
-            self._recorder.waitForFinished(3000)
+            return
         self._hotkeys.unregister_all()
         for window in list(self._editors):
             window.close()
