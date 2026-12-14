@@ -21,7 +21,7 @@
   <img alt="Nền tảng: Windows 10 / 11" src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078d4">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776ab">
   <img alt="Giao diện: PySide6 / Qt 6" src="https://img.shields.io/badge/UI-PySide6%20%2F%20Qt%206-41cd52">
-  <img alt="Phiên bản 1.0.0" src="https://img.shields.io/badge/version-1.0.0-blue">
+  <img alt="Phiên bản 1.1.0" src="https://img.shields.io/badge/version-1.1.0-blue">
   <img alt="Giấy phép: MIT" src="https://img.shields.io/badge/license-MIT-green">
 </p>
 
@@ -112,6 +112,10 @@
 | **Hệ thống** | Icon khay hệ thống, 6 phím tắt toàn cục, chống mở 2 lần, khởi động cùng Windows, log chẩn đoán xoay vòng |
 
 ## Chạy nhanh
+
+Trên Windows 10/11 x64, tải và chạy **Mitscreen-Setup-v1.1.0.exe** từ [bản phát hành v1.1.0](https://github.com/mitokm/mitscreen/releases/tag/v1.1.0), rồi mở **Mitscreen** từ Start. Cài FFmpeg và thêm vào PATH để quay màn hình. Bộ cài đã kèm Python và các thư viện của ứng dụng.
+
+Để chạy từ mã nguồn:
 
 ```powershell
 git clone https://github.com/mitokm/mitscreen.git

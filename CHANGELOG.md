@@ -3,7 +3,15 @@
 All notable changes to Mitscreen are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/), versions follow SemVer.
 
-## [Unreleased]
+## [1.1.0] - 2026-12-14
+
+### Added
+- Record Windows system audio from the default playback device via WASAPI
+  loopback. This is on by default and can be disabled in Settings.
+- Pause and resume from the floating recording bar. Paused time is excluded,
+  and stopping from either state saves a single MP4.
+- Windows x64 installer with a Start menu shortcut. FFmpeg remains a separate
+  dependency for recording.
 
 ### Fixed
 - **Copy/paste into other apps no longer produces an empty "image.png"**:

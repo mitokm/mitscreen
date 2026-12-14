@@ -21,7 +21,7 @@
   <img alt="Platform: Windows 10 / 11" src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078d4">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776ab">
   <img alt="UI: PySide6 / Qt 6" src="https://img.shields.io/badge/UI-PySide6%20%2F%20Qt%206-41cd52">
-  <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-blue">
+  <img alt="Version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-blue">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green">
   <img alt="Dependencies: PySide6 + Pillow" src="https://img.shields.io/badge/dependencies-PySide6%20%2B%20Pillow-lightgrey">
 </p>
@@ -114,6 +114,10 @@
 | **System** | Tray icon, 6 global hotkeys, single-instance guard, start with Windows, rotating diagnostic log |
 
 ## Quick start
+
+On Windows 10/11 x64, download and run **Mitscreen-Setup-v1.1.0.exe** from the [v1.1.0 release](https://github.com/mitokm/mitscreen/releases/tag/v1.1.0), then open **Mitscreen** from Start. Install FFmpeg and add it to PATH for recording. The installer includes Python and the app dependencies.
+
+To run from source:
 
 ```powershell
 git clone https://github.com/mitokm/mitscreen.git
